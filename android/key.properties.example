@@ -1,0 +1,15 @@
+# Template of android/key.properties: the release key, for a signed build made on your own machine.
+# The CI does not need it: it writes android/key.properties and the keystore from the ANDROID_*
+# secrets of the repository.
+#
+# /!\ key.properties and the keystore (*.jks, *.keystore) are ignored by git and must NEVER be
+# committed nor shared: whoever holds them can publish an update of the application.
+#
+# Without android/key.properties, the release build is signed with the debug key: it installs on a
+# phone, but no store accepts it, and it cannot be updated by an APK signed with the release key.
+
+# Path of the keystore: absolute, or relative to the android/app/ folder
+storeFile=release-keystore.jks
+storePassword=<password of the keystore>
+keyAlias=release
+keyPassword=<password of the key, the same as the keystore's for a PKCS12 keystore>
